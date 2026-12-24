@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily bike rentals · Synthetic demand model</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #152e3b;
+    --muted: #48616b;
+    --dry: #006d60;
+    --rain: #ac431b;
+    --rule: #d1dfdd;
+    --mint: #eff8f4;
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #f6f8f6;
+    font-variant-numeric: tabular-nums;
+  }
+  * { box-sizing: border-box }
+  main { max-width: 1016px; margin: clamp(24px,7vh,78px) auto; padding: 0 24px }
+  body, p, h1, h2, fieldset, legend, figure { margin: 0; padding: 0 }
+  header { margin-bottom: 28px }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--dry);
+    font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0; line-height: 1.15; letter-spacing: -.045em }
+  p, figcaption, details { color: var(--muted) }
+  .workspace { display: grid; grid-template-columns: 42% 58%;
+    grid-template-areas: "inputs estimate" "inputs chart";
+    background: white; border: 1px solid var(--rule); border-radius: 20px;
+    box-shadow: 0 8px 30px #173d3c08; overflow: hidden }
+  form { grid-area: inputs; display: grid; gap: 25px; align-content: space-between;
+    padding: clamp(24px,3.5vw,40px); min-width: 0 }
+  h2 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.025em }
+  .temp-head, .ticks { display: flex; justify-content: space-between; align-items: baseline }
+  fieldset { border: 0; min-width: 0 }
+  legend, label { font-weight: 600 }
+  #temp-value { font-size: 1.3rem; color: var(--dry); font-weight: 700 }
+  .ticks, .note, figcaption { font-size: .85rem; color: var(--muted) }
+  input[type="range"] { width: 100%; height: 26px; margin: 8px 0 0; display: block;
+    cursor: pointer; accent-color: var(--dry) }
+  .choices { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 10px 0 }
+  .choices label { position: relative; cursor: pointer; min-width: 0 }
+  .choices input { position: absolute; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer }
+  .choices span { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px;
+    border: 1px solid #adbfbd; border-radius: 8px; background: white; color: var(--muted) }
+  .choices label:hover span { border-color: var(--dry) }
+  .choices input:checked + span { color: white; background: var(--dry); border-color: var(--dry); font-weight: 700 }
+  .choices input[name="rain"][value="1"]:checked + span { background: var(--rain); border-color: var(--rain) }
+  input[type="range"]:focus-visible, .choices input:focus-visible + span, summary:focus-visible {
+    outline: 3px solid #235ebc; outline-offset: 3px }
+  .estimate, figure { background: var(--mint); padding-inline: clamp(24px,3.5vw,40px) }
+  .estimate { grid-area: estimate; padding-top: 34px }
+  .estimate h2 { font-weight: 600; font-size: 1rem; color: var(--muted); letter-spacing: 0 }
+  #prediction { display: block; font-size: clamp(3.2rem,6vw,4.7rem); line-height: 1.16;
+    font-weight: 700; letter-spacing: -.05em; color: var(--dry) }
+  figure { grid-area: chart; padding-top: 26px; padding-bottom: 28px }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; font-weight: 600 }
+  .legend span { display: inline-flex; gap: 8px; align-items: center }
+  .legend span::before { display: block; content: ""; width: 25px; border-top: 3px solid var(--dry) }
+  .legend span:last-child::before { border-top: 3px dashed var(--rain) }
+  #plot { width: 100%; display: block; margin-top: 8px; font: 15px "Segoe UI", sans-serif; fill: var(--muted) }
+  figcaption { text-align: center; padding-left: 20px }
+  details { padding: 18px 0 12px }
+  summary { font-weight: 600; color: var(--ink); cursor: pointer }
+  details p { margin: 12px 0; max-width: 76ch }
+  .limit { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .9rem }
+  @media (max-width: 775px) {
+    main { max-width: 560px; padding: 0 14px; margin-top: 24px }
+    header { margin-bottom: 18px }
+    .workspace { grid-template-columns: 1fr; grid-template-areas: "estimate" "inputs" "chart" }
+    .estimate, form, figure { padding: 20px }
+    .estimate p { font-size: .9rem }
+    form { gap: 16px }
+    form h2 { display: none }
+    .choices { margin: 6px 0 }
+    #plot { font-size: 18px }
+  }
+  @media (max-width: 370px) {
+    .choices { gap: 3px }
+    .estimate, form, figure { padding: 16px 12px }
+  }
+  @media (forced-colors: active) {
+    .choices input:checked + span { outline: 3px solid Highlight; outline-offset: -4px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" width="47" height="32" viewBox="0 0 50 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="22" r="9"/><circle cx="39" cy="22" r="9"/>
+        <path d="M11 22 19 10 25 22H11M19 10H34L25 22M39 22 32 4H38M19 10 17 6M13 6H21"/>
+      </svg>
+      Synthetic data
+    </div>
+    <h1>Daily bike rentals</h1>
+    <p>Change the weather and weekday code to estimate demand for the same day.</p>
+  </header>
+  <noscript>Enable JavaScript in your browser to calculate estimates.</noscript>
+  <div class="workspace">
+    <form id="conditions" aria-label="Daily conditions">
+      <h2>Daily conditions</h2>
+      <div>
+        <div class="temp-head">
+          <label for="temp">Temperature</label>
+          <span id="temp-value">20.0</span>
+        </div>
+        <input type="range" id="temp" name="temp" min="3" max="27" step="0.1" value="20" aria-describedby="units">
+        <div class="ticks"><span>3</span><span id="units">Synthetic units</span><span>27</span></div>
+      </div>
+      <fieldset>
+        <legend>Weather</legend>
+        <div class="choices">
+          <label><input type="radio" name="rain" value="0" checked><span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/>
+            </svg>Dry</span></label>
+          <label><input type="radio" name="rain" value="1"><span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1A3.5 3.5 0 0 1 18 14ZM7 17 6 20M12 17 11 21M17 17 16 20"/>
+            </svg>Rainy</span></label>
+        </div>
+      </fieldset>
+      <fieldset aria-describedby="codes">
+        <legend>Weekday code</legend>
+        <div class="choices">
+          <label><input type="radio" name="weekday" value="0"><span>0</span></label>
+          <label><input type="radio" name="weekday" value="1"><span>1</span></label>
+          <label><input type="radio" name="weekday" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="weekday" value="3"><span>3</span></label>
+          <label><input type="radio" name="weekday" value="4"><span>4</span></label>
+          <label><input type="radio" name="weekday" value="5"><span>5</span></label>
+          <label><input type="radio" name="weekday" value="6"><span>6</span></label>
+        </div>
+        <p class="note" id="codes">The model groups codes 0–4 together and 5–6 together. Day 1 has code 1.</p>
+      </fieldset>
+    </form>
+    <section class="estimate" aria-live="polite" aria-atomic="true">
+      <h2>Estimated rentals per day</h2>
+      <strong id="prediction">—</strong>
+      <p id="alternative"></p>
+    </section>
+    <figure>
+      <div class="legend"><span>Dry</span><span>Rainy</span></div>
+      <svg id="plot" role="img" viewBox="0 0 446 210" aria-labelledby="title desc">
+        <title id="title">Estimated rentals per day by temperature</title>
+        <desc id="desc"></desc>
+        <g stroke="#c8dad5">
+          <path d="M42 26H430 M42 60H430 M42 94H430 M42 128H430 M42 162H430"/>
+        </g>
+        <g text-anchor="end">
+          <text x="32" y="31">100</text><text x="32" y="65">80</text>
+          <text x="32" y="99">60</text><text x="32" y="133">40</text><text x="32" y="167">20</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="42" y="192">3</text><text x="139" y="192">9</text><text x="236" y="192">15</text>
+          <text x="333" y="192">21</text><text x="430" y="192">27</text>
+        </g>
+        <line id="guide" y1="10" y2="167" stroke="#56756a" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <line id="dry" x1="42" x2="430" stroke="var(--dry)" stroke-width="3"/>
+        <line id="wet" x1="42" x2="430" stroke="var(--rain)" stroke-width="3" stroke-dasharray="8 5"/>
+        <circle id="point" r="7.5" stroke="white" stroke-width="2.5"/>
+      </svg>
+      <figcaption>Temperature (synthetic units)</figcaption>
+    </figure>
+  </div>
+  <details>
+    <summary>How the model calculates this estimate</summary>
+    <p id="formula"></p>
+    <p>The linear regression uses 120 training days. On the next 30 days, adding the weekday group
+      reduced the mean absolute error from 5.48 to 3.67 rentals per day.</p>
+    <p>On the final 30 days, the selected model missed by 3.49 rentals per day on average.
+      Predicting the training mean every day gave an average absolute error of 16.96.
+      Individual errors can be larger.</p>
+  </details>
+  <p class="limit">This example assumes the day’s weather is already known.
+    Results on synthetic data do not establish accuracy for a real bike fleet.</p>
+</main>
+<script id="model" type="application/json">
+{
+  "name": "calendar",
+  "intercept": 41.59623370243051,
+  "temp": 1.9486876702365281,
+  "rain": -18.040837384614424,
+  "weekday_lt_5": 9.346330481493773
+}
+</script>
+<script>
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const form = byId("conditions");
+  const model = JSON.parse(byId("model").textContent);
+
+  function predict(temp, rain, weekday) {
+    if (!Number.isFinite(temp) || temp < 3 || temp > 27 || ![0, 1].includes(rain) ||
+        !Number.isInteger(weekday) || weekday < 0 || weekday > 6) {
+      throw new RangeError("Invalid temperature, rain or weekday.");
+    }
+    return model.intercept + model.temp * temp + model.rain * rain +
+      model.weekday_lt_5 * Number(weekday < 5);
+  }
+
+  function update() {
+    const temp = byId("temp").valueAsNumber;
+    const rain = Number(form.elements.rain.value);
+    const code = Number(form.elements.weekday.value);
+    const rentals = predict(temp, rain, code);
+    const other = predict(temp, 1 - rain, code);
+    const color = rain ? "var(--rain)" : "var(--dry)";
+    byId("temp-value").textContent = temp.toFixed(1);
+    byId("prediction").textContent = rentals.toFixed(2);
+    byId("prediction").style.color = color;
+    byId("alternative").textContent = (rain ? "In dry weather" : "With rain") +
+      ", the estimate would be " + other.toFixed(2) + " rentals.";
+    byId("desc").textContent = "For weekday code " + code + ", each extra temperature unit adds " +
+      model.temp.toFixed(2) + " rentals. Rain lowers the estimate by " + Math.abs(model.rain).toFixed(2) + ".";
+
+    // Match the plotted ticks, with 388 pixels for 24 units and 34 pixels for 20 rentals.
+    const x = 42 + (temp - 3) * 388 / 24;
+    const y = value => 162 - (value - 20) * 34 / 20;
+    ["dry", "wet"].forEach((id, rainFlag) => {
+      byId(id).setAttribute("y1", y(predict(3, rainFlag, code)));
+      byId(id).setAttribute("y2", y(predict(27, rainFlag, code)));
+    });
+    byId("guide").setAttribute("x1", x);
+    byId("guide").setAttribute("x2", x);
+    byId("point").setAttribute("cx", x);
+    byId("point").setAttribute("cy", y(rentals));
+    byId("point").setAttribute("fill", color);
+    byId("formula").textContent = "The model starts at " + model.intercept.toFixed(2) +
+      ", adds " + model.temp.toFixed(2) + " for each temperature unit, subtracts " +
+      Math.abs(model.rain).toFixed(2) + " for rain and adds " + model.weekday_lt_5.toFixed(2) +
+      " for codes 0–4. It uses full precision before rounding the displayed result.";
+  }
+  form.addEventListener("input", update);
+  update();
+</script>
+</body>
+</html>

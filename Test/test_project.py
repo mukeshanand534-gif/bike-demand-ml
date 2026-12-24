@@ -93,8 +93,15 @@ class ExperimentTests(unittest.TestCase):
             regenerate.assert_not_called()
 
     def test_manual_mae_example(self):
-        rows = [{"test_ae": abs(12 - 10)}, {"test_ae": abs(6 - 10)}]
-        self.assertEqual(exp.mae(rows, "test"), 3.0)
+        # The first two counts are 60 and 82. A constant of 71 misses each by 11.
+        rows = exp.score(self.days[:2], [exp.Model("example", 71)])
+        self.assertEqual(exp.mae(rows, "example"), 11.0)
+
+    def test_demo_uses_exact_frozen_coefficients(self):
+        html = (exp.ROOT / "Final" / "demo.html").read_text(encoding="utf-8")
+        data = re.search(r'<script id="model" type="application/json">(.*?)</script>', html, re.S)
+        self.assertIsNotNone(data)
+        self.assertEqual(json.loads(data.group(1)), asdict(exp.load_model()))
 
     def test_prediction_example(self):
         model = exp.load_model()

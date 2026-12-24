@@ -1,0 +1,12 @@
+﻿Slice or invalid input,Count,MAE or behaviour,Example error,Limit
+Dry days,24,"Weather MAE 5.327, calendar 3.780","Day 148, weather low by 8.95",One dry period dominates this window
+Rainy days,6,"Weather MAE 6.070, calendar 3.248","Day 132, weather high by 12.24",Six days give little precision
+Weekday codes 0-4,22,"Weather MAE 4.016, calendar 3.574","Day 121, weather low by 3.56",Five codes combined
+Weekday codes 5-6,8,"Weather MAE 9.491, calendar 3.946","Day 139, weather high by 13.17",Only four days of each code
+Below 50 rentals,7,"Weather MAE 7.005, calendar 3.605","Day 136, weather low by 1.46",Actual count is for diagnosis only
+50-59 rentals,12,"Weather MAE 4.993, calendar 4.742","Day 125, weather high by 10.68",Actual count is for diagnosis only
+60 or more rentals,11,"Weather MAE 5.029, calendar 2.551","Day 150, weather low by 2.87",Actual count is for diagnosis only
+Mean beat calendar model,1,"Baseline error 4.41, calendar 6.40","Day 148, actual 74",One exception among 30 validation days
+Invalid rain flag,1,Exit 2 without prediction,Rain 2,Require integer 0 or 1
+Non-finite temperature,1,Exit 2 without prediction,Temperature NaN,Require a finite number from 3 to 27
+Missing weekday,1,Exit 2 without prediction,Weekday omitted,Require integer 0 to 6

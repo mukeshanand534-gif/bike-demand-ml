@@ -1,0 +1,40 @@
+﻿File or URL,Purpose,Open or run steps,Version,Access checked
+README.md,"Start here for results, setup and reset steps",Open in VS Code,v1,Local file only
+requirements.txt,Exact Python dependencies,Open in VS Code,v1,Local file only
+run.py,"Train, evaluate or predict from the command line",python run.py reproduce,v1,Local file only
+Brief/plan.md,"Decision, learning plan and selection rule",Open in VS Code,v1,Local file only
+Brief/data-dictionary.md,"Fields, units, generation order and worked example",Open in VS Code,v1,Local file only
+Brief/raw/bike_demand.csv,Original 180 synthetic days,Open as CSV,v1,Local file only
+Brief/raw/generate_data.py,Unmodified generator using seed 42,Inspect in VS Code. Use run.py to regenerate.,v1,Local file only
+Brief/raw/starter-brief.txt,Original problem statement,Open in VS Code,v1,Local file only
+Research/EDA.md,Training-only patterns and chronological split,Open in VS Code,v1,Local file only
+Research/explore.py,Rebuild the profile and figures,python Research/explore.py,v1,Local file only
+Research/training.svg,"Relationship between temperature, rain and demand",Open in a browser,v1,Local file only
+Research/split.svg,"Training, validation and test periods",Open in a browser,v1,Local file only
+Build/model.py,"Input rules, training and prediction",Open in VS Code,v1,Local file only
+Build/experiment.py,"Data checks, validation, model freeze check and scoring",Open in VS Code,v1,Local file only
+Test/test_project.py,Automated checks,python -m unittest discover -s Test -v,v1,Local file only
+Test/verification.txt,Clean-run output and rejection examples,Open in VS Code,v1,Local file only
+Test/errors.md,Model failures and group comparisons,Open in VS Code,v1,Local file only
+Test/results.json,Unrounded validation and test MAEs,Open in VS Code,v1,Local file only
+Test/validation.csv,Per-day validation estimates and absolute errors,Open as CSV,v1,Local file only
+Test/slices.csv,Validation MAE and bias by group,Open as CSV,v1,Local file only
+Test/holdout.csv,Daily test estimates and absolute errors,Open as CSV,v1,Local file only
+Final/model.json,Frozen intercept and coefficients,Open in VS Code,v1,Local file only
+Final/model-card.md,"Intended use, fitting, limitations and next step",Open in VS Code,v1,Local file only
+Final/demo.html,Offline interactive prediction example,Open locally in a browser,v1,Local file only
+Final/bike-demand.pptx,Five editable slides with notes,Open in PowerPoint,v1,Local file only
+Final/CS_data-science-machine-learning_MukeshAnand_v1.docx,Completed core workbook and proposed study plan,Open in Word,v1,Local file only
+worksheets/worksheet-01.csv,Feature availability and leakage risks,Open as CSV,v1,Local file only
+worksheets/worksheet-02.csv,Chronological windows,Open as CSV,v1,Local file only
+worksheets/worksheet-03.csv,Model comparison,Open as CSV,v1,Local file only
+worksheets/worksheet-04.csv,Validation failures and invalid inputs,Open as CSV,v1,Local file only
+worksheets/worksheet-05.csv,Experiment and final test score,Open as CSV,v1,Local file only
+worksheets/worksheet-06.csv,Reproduction commands and tolerances,Open as CSV,v1,Local file only
+evidence-log.csv,Results and outstanding review access,Open as CSV,v1,Local file only
+file-index.csv,Complete list of project files,Open as CSV,v1,Local file only
+.vscode/settings.json,Local interpreter and test discovery,Open in VS Code,v1,Local file only
+.vscode/tasks.json,"Run, test and prediction tasks",Open in VS Code,v1,Local file only
+.vscode/launch.json,Debug configuration,Open in VS Code,v1,Local file only
+.gitignore,Excluded environments and working files,Open in VS Code,v1,Local file only
+.gitattributes,Preserve source data and binary formats,Open in VS Code,v1,Local file only

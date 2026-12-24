@@ -1,0 +1,7 @@
+﻿Reproduction step,Seed or version,Command,Expected artifact,Tolerance
+Install in a fresh virtual environment,Python 3.12.14,python -m pip install -r requirements.txt,Five pinned packages,Match exact versions
+Profile training data,Days 1-120,python Research/explore.py,Research/training.svg and Research/split.svg,120 records exactly
+Train and select,scikit-learn 1.7.2,python run.py validate,runs/model.json and validation MAE 3.673275,MAE within 0.000001
+Regenerate and check results,Python random seed 42,python run.py reproduce,runs/bike_demand.csv and runs/results.json,"Integers exact, temp within 1e-12, coefficients 1e-10, MAE 1e-6"
+Predict one dry day,Frozen model v1,python run.py predict --temp 20 --rain 0 --weekday 2,89.92 rentals,Display to two decimals
+Run checks,Project v1,python -m unittest discover -s Test -v,13 tests pass,No failures

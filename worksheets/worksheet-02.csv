@@ -1,0 +1,4 @@
+﻿Window,Days,Purpose,Allowed fitting,Metric
+Training,Days 1-120,Explore patterns and estimate coefficients,"Mean, intercepts and slopes",Mean of 78.408333 rentals
+Validation,Days 121-150,Compare models and diagnose errors,None. Select the lowest MAE.,MAE of 23.808333 for the baseline and 3.673275 for the selected model
+Test,Days 151-180,Check frozen model against baseline,None. No tuning or refitting.,MAE of 16.960000 for the baseline and 3.492367 for the selected model

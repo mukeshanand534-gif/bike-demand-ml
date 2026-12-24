@@ -1,0 +1,2 @@
+﻿Hypothesis,Single change,Validation result,Frozen choice,Final test result
+A weekly pattern may explain overprediction on codes 5 and 6.,Add one indicator for weekday below 5. Keep the windows and fitting method fixed.,"MAE fell from 5.475769 to 3.673275, down 32.9%.",M2 in Final/model.json. Commit 9b00652 precedes test scoring.,MAE 3.492367 vs 16.960000 for the mean on 30 test days. Synthetic data only.

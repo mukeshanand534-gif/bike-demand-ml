@@ -1,0 +1,13 @@
+﻿Requirement or test ID,Given or starting state,Action,Expected result,Actual result,Evidence file,Pass fail or not run,Next action
+00 Tiny example,Demand 60 and 82,Predict 71 for both days,MAE 11,MAE 11,Test/test_project.py,Pass,Use the full training mean next
+01 Generator,Seed 42 and original CSV,Regenerate in a temporary folder,180 matching days,Byte-identical on Windows,Test/verification.txt,Pass,Preserve raw files
+02 Training profile,Days 1-120,Check order and sum demand,120 valid days,9409 rentals in 120 days,Research/EDA.md,Pass,Use 78.408333 as the benchmark
+03 Validation,Days 121-150,Compare weather regression to mean,Lower MAE than the mean,5.476 vs 23.808,Test/results.json,Pass,Check weekday bias
+04 Weather bias,Eight days with codes 5 or 6,Check for both signs of error,Some high and some low estimates,All eight estimates too high,Test/slices.csv,Fail,Test one weekday indicator
+04 Baseline win,Day 148 with 74 rentals,Compare absolute errors,Lower error than baseline on day 148,Calendar 6.40 vs baseline 4.41,Test/validation.csv,Fail,Retain this counterexample
+04 Invalid input,"Rain 2, NaN or missing weekday",Run three invalid predictions,No estimate and exit status 2,All three rejected as expected,Test/verification.txt,Pass,Correct inputs before retrying
+05 Model choice,Identical training and validation windows,Add only the calendar flag,Lower validation MAE,3.673 vs 5.476,Final/model.json,Pass,Keep the frozen parameters
+05 Held-out test,Days 151-180,Compare frozen model to mean,Measure both on 30 days,3.492 vs 16.960 MAE,Test/holdout.csv,Pass,No test-based revisions
+06 Reproduction,Extracted project and clean environment,Run reproduction and unit tests,MAE within 1e-6 and no failures,13 tests passed and MAEs matched,Test/verification.txt,Pass,Keep dependency versions fixed
+06 Offline demo,"241 temperatures, 2 rain flags, 7 codes",Compare demo with Python,All estimates agree,3374 of 3374 matched,Final/demo.html,Pass,Check embedded weights after any future change
+06 External access,Private repository,Check an independent reviewer account,Reviewer can open the files,No external account tested,file-index.csv,Not run,Owner controls reviewer access

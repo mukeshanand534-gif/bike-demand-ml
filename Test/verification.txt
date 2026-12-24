@@ -1,0 +1,102 @@
+Reproduction from an extracted source archive on Windows, 24 December 2026
+Python refers to the clean virtual environment. The last three examples must exit with 2.
+
+$ python -V
+Python 3.12.14
+Exit code 0
+
+$ python -m pip check
+No broken requirements found.
+Exit code 0
+
+$ python -m pip freeze
+joblib==1.5.2
+numpy==2.3.5
+scikit-learn==1.7.2
+scipy==1.16.3
+threadpoolctl==3.6.0
+Exit code 0
+
+$ python Research/explore.py
+Demand range 39 to 105, median 80
+Temperature range 4.87 to 26.67
+Temperature and demand correlation 0.726
+Baseline 9409 / 120 = 78.40833333 rentals per day
+Group             Days   Mean temp   Mean demand
+All training       120       18.39         78.41
+Dry                 82       17.98         83.13
+Rainy               38       19.26         68.21
+Codes 0-4           86       18.24         80.41
+Codes 5-6           34       18.75         73.35
+Days 1-30           30       20.10         79.73
+Days 31-60          30       24.70         89.17
+Days 61-90          30       19.12         82.27
+Days 91-120         30        9.63         62.47
+Exit code 0
+
+$ python run.py validate
+Validation MAE: {
+  "baseline": 23.808333333333334,
+  "weather": 5.475769002966327,
+  "calendar": 3.6732750239450436
+}
+Selected: calendar
+Exit code 0
+
+$ python run.py reproduce
+{
+  "selected": "calendar",
+  "validation_mae": {
+    "baseline": 23.808333333333334,
+    "weather": 5.475769002966327,
+    "calendar": 3.6732750239450436
+  },
+  "test_mae": {
+    "baseline": 16.959999999999997,
+    "calendar": 3.4923669580352965
+  }
+}
+PASS: all 180 rows reproduced. Frozen model and MAEs verified.
+Exit code 0
+
+$ python -m unittest discover -s Test -v
+test_day_one_and_training_mean (test_project.ExperimentTests.test_day_one_and_training_mean) ... ok
+test_demo_uses_exact_frozen_coefficients (test_project.ExperimentTests.test_demo_uses_exact_frozen_coefficients) ... ok
+test_frozen_model_mismatch_blocks_test (test_project.ExperimentTests.test_frozen_model_mismatch_blocks_test) ... ok
+test_full_reproduction (test_project.ExperimentTests.test_full_reproduction) ... ok
+test_manual_mae_example (test_project.ExperimentTests.test_manual_mae_example) ... ok
+test_prediction_example (test_project.ExperimentTests.test_prediction_example) ... ok
+test_published_predictions_and_scores (test_project.ExperimentTests.test_published_predictions_and_scores) ... ok
+test_training_excludes_future_rows (test_project.ExperimentTests.test_training_excludes_future_rows) ... ok
+test_validation_ignores_unreadable_holdout (test_project.ExperimentTests.test_validation_ignores_unreadable_holdout) ... ok
+test_calendar_boundaries (test_project.InputTests.test_calendar_boundaries) ... ok
+test_cli_rejects_missing_input (test_project.InputTests.test_cli_rejects_missing_input) ... ok
+test_data_integrity_checks (test_project.InputTests.test_data_integrity_checks) ... ok
+test_reject_invalid_weather_and_weekdays (test_project.InputTests.test_reject_invalid_weather_and_weekdays) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.902s
+
+OK
+Exit code 0
+
+$ python run.py predict --temp 20 --rain 0 --weekday 2
+Estimated same-day rentals: 89.92
+Exit code 0
+
+$ python run.py predict --temp 20 --rain 2 --weekday 2
+usage: run.py [-h] {validate,reproduce,predict} ...
+run.py: error: Rain must be 0 (dry) or 1 (rainy).
+Exit code 2
+
+$ python run.py predict --temp nan --rain 0 --weekday 2
+usage: run.py [-h] {validate,reproduce,predict} ...
+run.py: error: Temperature must be a finite number from 3 to 27.
+Exit code 2
+
+$ python run.py predict --temp 20 --rain 0
+usage: run.py predict [-h] --temp TEMP --rain RAIN --weekday WEEKDAY
+run.py predict: error: the following arguments are required: --weekday
+Exit code 2
+
+The original and regenerated CSV files also matched byte for byte on this machine.

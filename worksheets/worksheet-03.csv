@@ -1,0 +1,4 @@
+﻿Run ID,Train fitted steps,Model,Validation MAE,Baseline MAE,Decision
+M0,Mean of days 1-120,Constant estimate,23.808333,23.808333,Keep as the benchmark
+M1,Fit intercept and two slopes on days 1-120,Linear regression with temperature and rain,5.475769,23.808333,Inspect the overestimate on weekday codes 5 and 6
+M2,Fit intercept and three slopes on days 1-120,M1 plus the indicator for codes 0-4,3.673275,23.808333,Freeze M2. It has the lowest validation MAE.

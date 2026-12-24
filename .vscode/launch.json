@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Reproduce bike demand results",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": [
+        "reproduce"
+      ],
+      "console": "integratedTerminal"
+    }
+  ]
+}

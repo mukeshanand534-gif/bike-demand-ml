@@ -1,0 +1,6 @@
+* text=auto eol=lf
+Brief/raw/* -text
+*.csv text eol=crlf
+Brief/raw/bike_demand.csv -text
+*.docx binary
+*.pptx binary

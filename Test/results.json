@@ -1,0 +1,12 @@
+{
+  "selected": "calendar",
+  "validation_mae": {
+    "baseline": 23.808333333333334,
+    "weather": 5.475769002966327,
+    "calendar": 3.6732750239450436
+  },
+  "test_mae": {
+    "baseline": 16.959999999999997,
+    "calendar": 3.4923669580352965
+  }
+}

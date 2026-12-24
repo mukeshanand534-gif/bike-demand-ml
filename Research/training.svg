@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="552" viewBox="0 0 920 552" role="img" aria-labelledby="title description" font-family="Arial, sans-serif">
+<title id="title">Bike rentals on the 120 training days</title>
+<desc id="description">Rentals increase with temperature. Rainy days generally have fewer rentals than dry days at similar temperatures.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="39" font-size="25" text-anchor="start" font-weight="700" fill="#193048">Daily bike rentals by temperature</text>
+<text x="890" y="38" font-size="17" text-anchor="end" font-weight="400" fill="#193048">Synthetic days 1–120</text>
+<circle cx="38.00" cy="73.00" r="6" fill="#00766B"/>
+<text x="55" y="79" font-size="17" text-anchor="start" font-weight="400" fill="#193048">Dry (82 days)</text>
+<path d="M212.00,73.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/>
+<text x="229" y="79" font-size="17" text-anchor="start" font-weight="400" fill="#193048">Rainy (38 days)</text>
+<path d="M392,73 h50" stroke="#57677C" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="454" y="79" font-size="17" text-anchor="start" font-weight="400" fill="#193048">Training mean (78.41 rentals per day)</text>
+<text x="30" y="124" font-size="17" text-anchor="start" font-weight="700" fill="#193048">Rentals per day</text>
+<path d="M80,466 h800" stroke="#D4DEE6"/>
+<text x="65" y="472" font-size="17" text-anchor="end" font-weight="400" fill="#193048">30</text>
+<path d="M80,426 h800" stroke="#D4DEE6"/>
+<text x="65" y="432" font-size="17" text-anchor="end" font-weight="400" fill="#193048">40</text>
+<path d="M80,386 h800" stroke="#D4DEE6"/>
+<text x="65" y="392" font-size="17" text-anchor="end" font-weight="400" fill="#193048">50</text>
+<path d="M80,346 h800" stroke="#D4DEE6"/>
+<text x="65" y="352" font-size="17" text-anchor="end" font-weight="400" fill="#193048">60</text>
+<path d="M80,306 h800" stroke="#D4DEE6"/>
+<text x="65" y="312" font-size="17" text-anchor="end" font-weight="400" fill="#193048">70</text>
+<path d="M80,266 h800" stroke="#D4DEE6"/>
+<text x="65" y="272" font-size="17" text-anchor="end" font-weight="400" fill="#193048">80</text>
+<path d="M80,226 h800" stroke="#D4DEE6"/>
+<text x="65" y="232" font-size="17" text-anchor="end" font-weight="400" fill="#193048">90</text>
+<path d="M80,186 h800" stroke="#D4DEE6"/>
+<text x="65" y="192" font-size="17" text-anchor="end" font-weight="400" fill="#193048">100</text>
+<path d="M80,146 h800" stroke="#D4DEE6"/>
+<text x="65" y="152" font-size="17" text-anchor="end" font-weight="400" fill="#193048">110</text>
+<text x="144" y="493" font-size="17" text-anchor="middle" font-weight="400" fill="#193048">5</text>
+<text x="304" y="493" font-size="17" text-anchor="middle" font-weight="400" fill="#193048">10</text>
+<text x="464" y="493" font-size="17" text-anchor="middle" font-weight="400" fill="#193048">15</text>
+<text x="624" y="493" font-size="17" text-anchor="middle" font-weight="400" fill="#193048">20</text>
+<text x="784" y="493" font-size="17" text-anchor="middle" font-weight="400" fill="#193048">25</text>
+<text x="480" y="526" font-size="18" text-anchor="middle" font-weight="700" fill="#193048">Temperature (synthetic units)</text>
+<path d="M80,272.37 h800" stroke="#57677C" stroke-width="2" stroke-dasharray="7 5"/>
+<g fill-opacity="0.87" stroke="white" stroke-width="1.1">
+<g><title>Day 1, temperature 15.91, rainy, 60 rentals</title><path d="M493.27,346.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 2, temperature 14.61, dry, 82 rentals</title><circle cx="451.41" cy="258.00" r="6" fill="#00766B"/></g>
+<g><title>Day 3, temperature 17.64, rainy, 66 rentals</title><path d="M548.42,322.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 4, temperature 14.54, rainy, 61 rentals</title><path d="M449.37,342.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 5, temperature 14.88, rainy, 54 rentals</title><path d="M460.24,370.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 6, temperature 17.31, rainy, 58 rentals</title><path d="M537.80,354.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 7, temperature 18.71, rainy, 74 rentals</title><path d="M582.78,290.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 8, temperature 18.61, dry, 82 rentals</title><circle cx="579.55" cy="258.00" r="6" fill="#00766B"/></g>
+<g><title>Day 9, temperature 19.99, dry, 83 rentals</title><circle cx="623.62" cy="254.00" r="6" fill="#00766B"/></g>
+<g><title>Day 10, temperature 16.88, dry, 85 rentals</title><circle cx="524.25" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 11, temperature 20.06, dry, 91 rentals</title><circle cx="625.82" cy="222.00" r="6" fill="#00766B"/></g>
+<g><title>Day 12, temperature 21.05, dry, 83 rentals</title><circle cx="657.54" cy="254.00" r="6" fill="#00766B"/></g>
+<g><title>Day 13, temperature 20.80, dry, 87 rentals</title><circle cx="649.45" cy="238.00" r="6" fill="#00766B"/></g>
+<g><title>Day 14, temperature 20.10, dry, 83 rentals</title><circle cx="627.32" cy="254.00" r="6" fill="#00766B"/></g>
+<g><title>Day 15, temperature 19.02, dry, 81 rentals</title><circle cx="592.52" cy="262.00" r="6" fill="#00766B"/></g>
+<g><title>Day 16, temperature 19.34, rainy, 67 rentals</title><path d="M602.86,318.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 17, temperature 21.25, dry, 90 rentals</title><circle cx="663.94" cy="226.00" r="6" fill="#00766B"/></g>
+<g><title>Day 18, temperature 19.83, dry, 97 rentals</title><circle cx="618.65" cy="198.00" r="6" fill="#00766B"/></g>
+<g><title>Day 19, temperature 21.87, dry, 78 rentals</title><circle cx="683.81" cy="274.00" r="6" fill="#00766B"/></g>
+<g><title>Day 20, temperature 22.47, rainy, 65 rentals</title><path d="M702.95,326.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 21, temperature 23.77, dry, 98 rentals</title><circle cx="744.78" cy="194.00" r="6" fill="#00766B"/></g>
+<g><title>Day 22, temperature 22.81, dry, 100 rentals</title><circle cx="713.98" cy="186.00" r="6" fill="#00766B"/></g>
+<g><title>Day 23, temperature 21.24, rainy, 72 rentals</title><path d="M663.60,298.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 24, temperature 21.63, rainy, 82 rentals</title><path d="M676.18,258.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 25, temperature 24.29, dry, 101 rentals</title><circle cx="761.41" cy="182.00" r="6" fill="#00766B"/></g>
+<g><title>Day 26, temperature 22.59, dry, 85 rentals</title><circle cx="706.89" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 27, temperature 22.28, rainy, 68 rentals</title><path d="M696.83,314.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 28, temperature 22.47, dry, 101 rentals</title><circle cx="702.90" cy="182.00" r="6" fill="#00766B"/></g>
+<g><title>Day 29, temperature 23.20, rainy, 86 rentals</title><path d="M726.40,242.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 30, temperature 23.82, rainy, 72 rentals</title><path d="M746.14,298.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 31, temperature 22.38, dry, 99 rentals</title><circle cx="700.25" cy="190.00" r="6" fill="#00766B"/></g>
+<g><title>Day 32, temperature 23.79, rainy, 78 rentals</title><path d="M745.18,274.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 33, temperature 26.23, dry, 100 rentals</title><circle cx="823.20" cy="186.00" r="6" fill="#00766B"/></g>
+<g><title>Day 34, temperature 25.81, rainy, 77 rentals</title><path d="M810.06,278.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 35, temperature 25.22, dry, 97 rentals</title><circle cx="790.93" cy="198.00" r="6" fill="#00766B"/></g>
+<g><title>Day 36, temperature 25.16, rainy, 81 rentals</title><path d="M789.13,262.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 37, temperature 24.51, dry, 105 rentals</title><circle cx="768.18" cy="166.00" r="6" fill="#00766B"/></g>
+<g><title>Day 38, temperature 23.83, dry, 93 rentals</title><circle cx="746.44" cy="214.00" r="6" fill="#00766B"/></g>
+<g><title>Day 39, temperature 26.49, dry, 100 rentals</title><circle cx="831.76" cy="186.00" r="6" fill="#00766B"/></g>
+<g><title>Day 40, temperature 25.45, dry, 85 rentals</title><circle cx="798.55" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 41, temperature 25.99, dry, 96 rentals</title><circle cx="815.79" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 42, temperature 25.10, rainy, 79 rentals</title><path d="M787.08,270.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 43, temperature 23.07, dry, 102 rentals</title><circle cx="722.30" cy="178.00" r="6" fill="#00766B"/></g>
+<g><title>Day 44, temperature 26.33, dry, 96 rentals</title><circle cx="826.45" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 45, temperature 26.51, dry, 96 rentals</title><circle cx="832.17" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 46, temperature 24.92, rainy, 86 rentals</title><path d="M781.38,242.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 47, temperature 26.01, rainy, 74 rentals</title><path d="M816.17,290.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 48, temperature 25.10, dry, 96 rentals</title><circle cx="787.09" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 49, temperature 24.53, rainy, 82 rentals</title><path d="M769.04,258.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 50, temperature 25.69, rainy, 80 rentals</title><path d="M806.07,266.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 51, temperature 26.67, dry, 102 rentals</title><circle cx="837.38" cy="178.00" r="6" fill="#00766B"/></g>
+<g><title>Day 52, temperature 24.66, rainy, 77 rentals</title><path d="M773.22,278.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 53, temperature 23.84, dry, 93 rentals</title><circle cx="746.82" cy="214.00" r="6" fill="#00766B"/></g>
+<g><title>Day 54, temperature 23.25, rainy, 71 rentals</title><path d="M727.92,302.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 55, temperature 23.15, dry, 92 rentals</title><circle cx="724.85" cy="218.00" r="6" fill="#00766B"/></g>
+<g><title>Day 56, temperature 22.38, rainy, 79 rentals</title><path d="M700.04,270.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 57, temperature 22.80, rainy, 85 rentals</title><path d="M713.46,246.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 58, temperature 24.06, dry, 103 rentals</title><circle cx="753.82" cy="174.00" r="6" fill="#00766B"/></g>
+<g><title>Day 59, temperature 24.83, rainy, 75 rentals</title><path d="M778.43,286.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 60, temperature 23.13, dry, 96 rentals</title><circle cx="724.23" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 61, temperature 24.13, dry, 96 rentals</title><circle cx="756.02" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 62, temperature 21.39, dry, 80 rentals</title><circle cx="668.60" cy="266.00" r="6" fill="#00766B"/></g>
+<g><title>Day 63, temperature 24.23, rainy, 75 rentals</title><path d="M759.28,286.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 64, temperature 22.35, dry, 91 rentals</title><circle cx="699.07" cy="222.00" r="6" fill="#00766B"/></g>
+<g><title>Day 65, temperature 21.31, dry, 92 rentals</title><circle cx="665.98" cy="218.00" r="6" fill="#00766B"/></g>
+<g><title>Day 66, temperature 23.51, dry, 90 rentals</title><circle cx="736.31" cy="226.00" r="6" fill="#00766B"/></g>
+<g><title>Day 67, temperature 23.80, dry, 105 rentals</title><circle cx="745.74" cy="166.00" r="6" fill="#00766B"/></g>
+<g><title>Day 68, temperature 23.25, dry, 81 rentals</title><circle cx="727.89" cy="262.00" r="6" fill="#00766B"/></g>
+<g><title>Day 69, temperature 21.21, rainy, 63 rentals</title><path d="M662.71,334.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 70, temperature 19.22, dry, 96 rentals</title><circle cx="599.02" cy="202.00" r="6" fill="#00766B"/></g>
+<g><title>Day 71, temperature 19.76, dry, 89 rentals</title><circle cx="616.18" cy="230.00" r="6" fill="#00766B"/></g>
+<g><title>Day 72, temperature 20.09, dry, 98 rentals</title><circle cx="626.87" cy="194.00" r="6" fill="#00766B"/></g>
+<g><title>Day 73, temperature 20.32, dry, 85 rentals</title><circle cx="634.14" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 74, temperature 18.97, dry, 89 rentals</title><circle cx="591.04" cy="230.00" r="6" fill="#00766B"/></g>
+<g><title>Day 75, temperature 19.64, dry, 72 rentals</title><circle cx="612.33" cy="298.00" r="6" fill="#00766B"/></g>
+<g><title>Day 76, temperature 19.48, dry, 85 rentals</title><circle cx="607.39" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 77, temperature 17.45, dry, 78 rentals</title><circle cx="542.28" cy="274.00" r="6" fill="#00766B"/></g>
+<g><title>Day 78, temperature 17.23, dry, 87 rentals</title><circle cx="535.28" cy="238.00" r="6" fill="#00766B"/></g>
+<g><title>Day 79, temperature 17.09, rainy, 72 rentals</title><path d="M530.82,298.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 80, temperature 16.79, dry, 85 rentals</title><circle cx="521.32" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 81, temperature 17.14, dry, 85 rentals</title><circle cx="532.44" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 82, temperature 18.85, rainy, 63 rentals</title><path d="M587.29,334.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 83, temperature 15.72, dry, 74 rentals</title><circle cx="486.99" cy="290.00" r="6" fill="#00766B"/></g>
+<g><title>Day 84, temperature 15.61, dry, 85 rentals</title><circle cx="483.56" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 85, temperature 14.35, dry, 87 rentals</title><circle cx="443.10" cy="238.00" r="6" fill="#00766B"/></g>
+<g><title>Day 86, temperature 17.69, rainy, 63 rentals</title><path d="M549.93,334.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 87, temperature 14.41, dry, 85 rentals</title><circle cx="444.97" cy="246.00" r="6" fill="#00766B"/></g>
+<g><title>Day 88, temperature 16.50, dry, 78 rentals</title><circle cx="512.14" cy="274.00" r="6" fill="#00766B"/></g>
+<g><title>Day 89, temperature 15.97, dry, 74 rentals</title><circle cx="494.89" cy="290.00" r="6" fill="#00766B"/></g>
+<g><title>Day 90, temperature 16.22, dry, 65 rentals</title><circle cx="503.12" cy="326.00" r="6" fill="#00766B"/></g>
+<g><title>Day 91, temperature 15.19, dry, 83 rentals</title><circle cx="469.97" cy="254.00" r="6" fill="#00766B"/></g>
+<g><title>Day 92, temperature 15.32, rainy, 56 rentals</title><path d="M474.22,362.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 93, temperature 11.64, dry, 70 rentals</title><circle cx="356.46" cy="306.00" r="6" fill="#00766B"/></g>
+<g><title>Day 94, temperature 13.28, dry, 72 rentals</title><circle cx="408.98" cy="298.00" r="6" fill="#00766B"/></g>
+<g><title>Day 95, temperature 13.05, dry, 76 rentals</title><circle cx="401.62" cy="282.00" r="6" fill="#00766B"/></g>
+<g><title>Day 96, temperature 13.79, dry, 61 rentals</title><circle cx="425.31" cy="342.00" r="6" fill="#00766B"/></g>
+<g><title>Day 97, temperature 11.52, dry, 55 rentals</title><circle cx="352.74" cy="366.00" r="6" fill="#00766B"/></g>
+<g><title>Day 98, temperature 12.58, dry, 71 rentals</title><circle cx="386.45" cy="302.00" r="6" fill="#00766B"/></g>
+<g><title>Day 99, temperature 12.12, dry, 73 rentals</title><circle cx="372.00" cy="294.00" r="6" fill="#00766B"/></g>
+<g><title>Day 100, temperature 8.87, rainy, 56 rentals</title><path d="M267.89,362.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 101, temperature 12.13, dry, 80 rentals</title><circle cx="372.05" cy="266.00" r="6" fill="#00766B"/></g>
+<g><title>Day 102, temperature 10.52, rainy, 47 rentals</title><path d="M320.79,398.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 103, temperature 9.12, dry, 63 rentals</title><circle cx="275.76" cy="334.00" r="6" fill="#00766B"/></g>
+<g><title>Day 104, temperature 11.02, dry, 57 rentals</title><circle cx="336.76" cy="358.00" r="6" fill="#00766B"/></g>
+<g><title>Day 105, temperature 8.28, rainy, 53 rentals</title><path d="M249.04,374.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 106, temperature 10.53, dry, 73 rentals</title><circle cx="321.01" cy="294.00" r="6" fill="#00766B"/></g>
+<g><title>Day 107, temperature 7.33, dry, 70 rentals</title><circle cx="218.61" cy="306.00" r="6" fill="#00766B"/></g>
+<g><title>Day 108, temperature 10.34, dry, 77 rentals</title><circle cx="315.02" cy="278.00" r="6" fill="#00766B"/></g>
+<g><title>Day 109, temperature 6.27, dry, 60 rentals</title><circle cx="184.75" cy="346.00" r="6" fill="#00766B"/></g>
+<g><title>Day 110, temperature 9.64, dry, 65 rentals</title><circle cx="292.51" cy="326.00" r="6" fill="#00766B"/></g>
+<g><title>Day 111, temperature 8.91, dry, 62 rentals</title><circle cx="269.22" cy="338.00" r="6" fill="#00766B"/></g>
+<g><title>Day 112, temperature 5.86, dry, 67 rentals</title><circle cx="171.66" cy="318.00" r="6" fill="#00766B"/></g>
+<g><title>Day 113, temperature 6.09, dry, 62 rentals</title><circle cx="178.98" cy="338.00" r="6" fill="#00766B"/></g>
+<g><title>Day 114, temperature 6.21, dry, 58 rentals</title><circle cx="182.58" cy="354.00" r="6" fill="#00766B"/></g>
+<g><title>Day 115, temperature 4.87, rainy, 39 rentals</title><path d="M139.87,430.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 116, temperature 8.04, dry, 63 rentals</title><circle cx="241.15" cy="334.00" r="6" fill="#00766B"/></g>
+<g><title>Day 117, temperature 6.96, dry, 62 rentals</title><circle cx="206.63" cy="338.00" r="6" fill="#00766B"/></g>
+<g><title>Day 118, temperature 6.36, dry, 47 rentals</title><circle cx="187.52" cy="398.00" r="6" fill="#00766B"/></g>
+<g><title>Day 119, temperature 7.93, rainy, 55 rentals</title><path d="M237.81,366.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+<g><title>Day 120, temperature 4.96, rainy, 41 rentals</title><path d="M142.67,422.00 m0,-8 l8,8 -8,8 -8,-8 Z" fill="#B94416"/></g>
+</g>
+</svg>
